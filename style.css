@@ -1,0 +1,224 @@
+:root {
+  --base-header: #313136;        /* color base de header y recuadros */
+  --violeta: 124, 82, 170;       /* RGB del degradado violeta */
+  --inclinacion: -1.5deg;        /* misma inclinación para header y recuadros */
+  --amarillo: #ffcc00;
+  --x-barra: max(2px, calc(3vw - 22px));
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+@font-face {
+  font-family: "Decaydence";
+  src: url("fonts/Decaydence.woff2") format("woff2"),
+       url("fonts/Decaydence.ttf") format("truetype");
+  font-display: swap;
+}
+
+html, body {
+  background: linear-gradient(#19181C, #19181C, #150D21);
+  background-attachment: fixed;   /* el degradado cubre la ventana aunque la página crezca */
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  padding-top: 50px;
+  position: relative;
+  z-index: 5;                     /* por encima de columnas (1) y fondo (0) */
+}
+
+button { transition: all 0.3s ease; }
+
+.texto-header { font-family: "Decaydence", sans-serif; }
+
+/* ---------- 3. Header ---------- */
+header {
+  height: 70px;
+  padding: 0 3%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Fondo inclinado con ángulo fijo + degradado violeta en los laterales */
+.barra-diagonal {
+  position: absolute;
+  top: -150px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 140px);
+  background:
+    linear-gradient(90deg,
+      rgba(var(--violeta), .45) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(var(--violeta), .45) 100%),
+    var(--base-header);
+  transform: skewY(var(--inclinacion));
+  transform-origin: 50% 100%;
+  z-index: 0;
+
+  transform: skewY(var(--inclinacion));
+  transform-origin: 50% 100%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55);   /* <-- nueva */
+  z-index: 0;
+}
+
+/* Los botones viven dentro de la barra: heredan la inclinación */
+.grupo-botones {
+  position: absolute;
+  bottom: -16px;                  /* cuánto sobresalen del borde */
+  right: 3%;
+  display: flex;
+  gap: 14px;
+}
+
+/* ---------- 4. Botón amarillo (header y recuadros) ---------- */
+.boton-header-diag {
+  background-color: var(--amarillo);
+  color: black;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transform: skewX(-15deg) scale(1);       /* lados inclinados: paralelogramo */
+  transition:  0.3s ease;
+}
+
+.boton-header-diag span {         /* endereza el texto */
+  display: inline-block;
+  transform: skewX(15deg);
+}
+
+.boton-header-diag:hover {
+  background-color: #fff82c;
+  filter:
+    drop-shadow(0 0 3px rgb(255, 245, 57))
+    drop-shadow(0 0 8px rgba(105, 91, 35, 0.4));
+  transform: skewX(-15deg) scale(1.1);
+  transition: 0.3s;
+}
+
+/* ---------- 5. Escena y recuadros ---------- */
+.escena {
+  padding: 100px 0 140px;         /* libera el header y deja respirar el final */
+}
+
+.recuadro {
+  position: relative;             /* ancla de la barra neón del recuadro 2 */
+  width: min(42vw, 820px);
+  aspect-ratio: 4 / 3;
+  margin-left: 5vw;
+}
+
+.recuadro--dos {
+  margin-left: 19vw;              /* desplazado a la derecha */
+  margin-top: 80px;
+}
+
+.recuadro--uno {
+  margin-left: calc(var(--x-barra) + 14px + 18px);
+}
+
+/* Marco: mismo color e inclinación que el header */
+.recuadro-marco {
+  height: 100%;
+  padding: 3%;
+  background: var(--base-header);
+  border-radius: 0px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  transform: skewY(var(--inclinacion));
+}
+
+/* Pantalla interna con degradado violeta */
+.recuadro-pantalla {
+  position: relative;
+  height: 100%;
+  padding: 7%;
+  border-radius: 0px;
+  background: linear-gradient(100deg,
+    rgba(var(--violeta), .55) 0%,
+    rgba(80, 76, 92, .35) 60%,
+    rgba(70, 70, 76, .30) 100%), #3a3a42;
+}
+
+/* El texto hereda la inclinación del marco */
+.recuadro-titulo {
+  margin: 0 0 .6em;
+  font-size: clamp(20px, 2.4vw, 34px);
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.recuadro-texto {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.6;
+  color: #e4dcee;
+}
+
+.recuadro-accion {                /* botón abajo a la derecha */
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  margin: 0;
+}
+
+/* ---------- 6. Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .recuadro { width: 86vw; margin-left: 4vw; aspect-ratio: auto; min-height: 280px; }
+  .recuadro--dos { margin-left: 10vw; }
+  .recuadro-pantalla { min-height: 250px; }
+}
+
+/* ---------- 7. Botones de otras páginas (se conservan) ---------- */
+.boton {
+  padding: 10px 20px;
+}
+
+.boton-header {
+  position: relative;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.boton-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;                    /* altura inicial de los bordes laterales */
+  border: 3px solid #ffffff;
+  border-top: none;
+  pointer-events: none;
+  transition: height 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton-header:hover::after {
+  height: 75%;
+  filter:
+    drop-shadow(0 0 3px rgba(229, 97, 255, 0.8))
+    drop-shadow(0 0 8px rgba(140, 82, 176, 0.4));
+}
+
+.boton-header:hover { text-shadow: 0 0 8px rgba(255, 255, 255, 0.8); }
+
+/* Paleta de colores:
+    #FBF3D0  #EBD08C  #D4AF37  #B8860B  #7C5E10
+    Cambiará a estilo cyberpunk con letras asiáticas de decoración
+*/

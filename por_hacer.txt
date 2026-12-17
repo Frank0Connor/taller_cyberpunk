@@ -1,0 +1,7 @@
+- Falta hacer la Factura (Muestra la información del cliente, su vehículo, el mecanico(s) y todos los costes, contando el IVa para el final)
+- Que en anotar en la hoja (refacciones): Cantidad y Costo tengan un campo más pequeño
+- Al dar clic en un botón de sección, este se queda iluminado
+- En clientes y vehículos, mecánicos y reparaciones primero debe aparecer la base de datos y después insertar un nuevo registro
+- En clientes y vehículos, al dar editar a un cliente registrado, aparece la opción de editar vehículo en lugar del cliente
+
+- Falta mayor conexión entre las diferentes secciones, realizar una consulta se siente como que es saltar manualmente de sección en sección para poder hacer su seguimiento y es muy fácil perderse
